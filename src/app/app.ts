@@ -1,12 +1,23 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, computed, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { PRODUCTS } from './data/mock_data';
+import { ProductCardComponent } from './components/product-card/product-card';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [CommonModule, ProductCardComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('product-app');
+
+  search = signal('');
+  products = signal(PRODUCTS);
+
+  filteredProducts = computed(() =>
+    this.products().filter(p =>
+      p.name.toLowerCase().includes(this.search().toLowerCase())
+    )
+  );
 }
