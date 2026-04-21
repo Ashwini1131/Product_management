@@ -11,7 +11,7 @@ import { TimeAgoPipe } from '../../pipes/time-ago.pipe';
   imports: [CommonModule, StarRatingComponent, CurrencyFormatterPipe, TimeAgoPipe],
   template: `
     <div class="card" [ngStyle]="{ borderColor: stockColor }">
-      <img src="https://via.placeholder.com/150" />
+      <img src="{{ product.imgUrl }}" />
       <h3>{{ product.name }}</h3>
       <p>{{ product.description }}</p>
       <p>{{ product.price | currencyFormatter:'INR' }}</p>
@@ -24,14 +24,25 @@ import { TimeAgoPipe } from '../../pipes/time-ago.pipe';
     </div>
   `,
   styles: [`
-    .card {
-      border: 2px solid;
-      padding: 10px;
-      margin: 10px;
-      width: 200px;
-    }
-    img { width: 100%; }
-  `]
+  .card {
+    border: 2px solid;
+    padding: 15px;
+    margin: 12px;
+    width: 220px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+  }
+
+  .card:hover {
+    transform: scale(1.05);
+  }
+
+  img {
+    width: 100%;
+    border-radius: 8px;
+  }
+`]
 })
 export class ProductCardComponent {
   @Input() product!: Product;
